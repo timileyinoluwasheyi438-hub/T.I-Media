@@ -1,0 +1,80 @@
+{% extends 'portfolio/base.html' %}
+{% load video_tags %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+
+<section class="project-hero">
+  <div class="project-hero-inner">
+    <div class="hero-eyebrow">{{ project.get_category_display }}</div>
+    <h1 class="hero-title">{{ project.title }}</h1>
+    <div class="project-meta-bar">
+      <span>{{ project.year }}</span>
+      <span>{{ project.client|default:"Independent" }}</span>
+      <span>{{ project.duration|default:"—" }}</span>
+    </div>
+  </div>
+</section>
+
+{% if project.thumbnail %}
+<section class="project-image-section">
+  <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" class="project-hero-img">
+</section>
+{% endif %}
+
+<section class="project-content">
+  <div class="project-content-inner">
+    
+    <div class="project-description reveal">
+      {{ project.description|linebreaks }}
+    </div>
+
+   {% if project.video %}
+<div class="project-video reveal">
+  <video 
+    controls 
+    playsinline
+    poster="{% if project.thumbnail %}{{ project.thumbnail.url }}{% endif %}"
+    style="width: 100%; max-height: 600px; border-radius: 12px;"
+  >
+    <source src="{{ project.video.url }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+{% endif %}
+
+  </div>
+</section>
+
+{% if related_projects %}
+<section class="related-section">
+  <div class="related-inner">
+    <h2 class="reveal">More Projects</h2>
+    <div class="works-grid">
+      {% for p in related_projects %}
+      <div class="work-item reveal">
+        <a href="{% url 'work_detail' p.slug %}">
+          <div class="work-thumb">
+            {% if p.thumbnail %}
+              <img src="{{ p.thumbnail.url }}" alt="{{ p.title }}">
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80" alt="{{ p.title }}">
+            {% endif %}
+          </div>
+        </a>
+        <div class="work-title">{{ p.title }}</div>
+        <div class="work-meta">
+          <span>{{ p.get_category_display }}</span>
+          <span>{{ p.year }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include 'portfolio/cta_partial.html' %}
+
+{% endblock %}

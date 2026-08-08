@@ -1,0 +1,58 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+
+<article class="article-page">
+  <header class="article-header">
+    <div class="article-header-inner">
+      <div class="article-tag">{{ entry.tag|default:"Journal" }}</div>
+      <h1>{{ entry.title }}</h1>
+      <div class="article-meta">
+        <span>{{ entry.published_date|date:"F d, Y" }}</span>
+        <span>{{ entry.read_time|default:"5 min read" }}</span>
+      </div>
+    </div>
+  </header>
+
+  {% if entry.image %}
+  <div class="article-hero-image">
+    <img src="{{ entry.image.url }}" alt="{{ entry.title }}">
+  </div>
+  {% endif %}
+
+  <div class="article-content">
+    <div class="article-body reveal">
+      {{ entry.content|linebreaks }}
+    </div>
+  </div>
+</article>
+
+{% if related_entries %}
+<section class="related-articles">
+  <div class="related-inner">
+    <h2 class="reveal">More from the Journal</h2>
+    <div class="journal-articles-grid">
+      {% for e in related_entries %}
+      <a href="{% url 'journal_detail' e.slug %}" class="journal-card reveal">
+        {% if e.image %}
+        <img src="{{ e.image.url }}" alt="{{ e.title }}">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80" alt="{{ e.title }}">
+        {% endif %}
+        <div class="journal-card-content">
+          <div class="journal-card-meta">
+            <span>{{ e.published_date|date:"M d, Y" }}</span>
+          </div>
+          <h3>{{ e.title }}</h3>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include 'portfolio/cta_partial.html' %}
+
+{% endblock %}

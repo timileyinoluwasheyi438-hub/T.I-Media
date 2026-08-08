@@ -1,0 +1,56 @@
+{% extends 'portfolio/base.html' %}
+
+{% block content %}
+
+<section class="page-hero pricing-hero">
+  <div class="page-hero-inner">
+    <div class="hero-eyebrow">Pricing</div>
+    <h1 class="hero-title">Transparent pricing for every project.</h1>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <div class="pricing-grid">
+      {% for package in packages %}
+      <div class="pricing-card reveal {% if package.is_featured %}featured{% endif %}">
+        {% if package.is_featured %}
+        <div class="pricing-badge">Most Popular</div>
+        {% endif %}
+        <h3>{{ package.title }}</h3>
+        <div class="pricing-duration">{{ package.duration }}</div>
+        <div class="pricing-price">${{ package.price }}</div>
+        <p class="pricing-desc">{{ package.description|default:"Professional video editing with color grading and sound design." }}</p>
+        <a href="{% url 'contact' %}" class="btn-primary">Get Started →</a>
+      </div>
+      {% empty %}
+      <div class="pricing-card reveal">
+        <h3>Basic Edit</h3>
+        <div class="pricing-duration">Up to 3 minutes</div>
+        <div class="pricing-price">$30</div>
+        <p class="pricing-desc">Quick turnaround for short-form content, social media clips, and simple edits.</p>
+        <a href="{% url 'contact' %}" class="btn-primary">Get Started →</a>
+      </div>
+      <div class="pricing-card reveal reveal-d1 featured">
+        <div class="pricing-badge">Most Popular</div>
+        <h3>Standard Edit</h3>
+        <div class="pricing-duration">Up to 10 minutes</div>
+        <div class="pricing-price">$80</div>
+        <p class="pricing-desc">Full editing with color grading, sound design, and two revision rounds.</p>
+        <a href="{% url 'contact' %}" class="btn-primary">Get Started →</a>
+      </div>
+      <div class="pricing-card reveal reveal-d2">
+        <h3>Premium Edit</h3>
+        <div class="pricing-duration">Up to 30 minutes</div>
+        <div class="pricing-price">$200</div>
+        <p class="pricing-desc">Cinematic editing, advanced color grading, motion graphics, and unlimited revisions.</p>
+        <a href="{% url 'contact' %}" class="btn-primary">Get Started →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include 'portfolio/cta_partial.html' %}
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'portfolio/base.html' %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-eyebrow">Journal</div>
+    <h1 class="hero-title">Thoughts on editing, color, and craft.</h1>
+  </div>
+</section>
+
+{% if featured %}
+<section class="featured-article">
+  <div class="featured-inner">
+    <a href="{% url 'journal_detail' featured.slug %}" class="featured-card reveal">
+      {% if featured.image %}
+      <img src="{{ featured.image.url }}" alt="{{ featured.title }}">
+      {% else %}
+      <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?auto=format&fit=crop&w=1200&q=80" alt="{{ featured.title }}">
+      {% endif %}
+      <div class="featured-content">
+        <div class="featured-tag">{{ featured.tag|default:"Featured" }}</div>
+        <h2>{{ featured.title }}</h2>
+        <p>{{ featured.excerpt|default:featured.content|truncatechars:200 }}</p>
+        <span class="read-more">Read Article →</span>
+      </div>
+    </a>
+  </div>
+</section>
+{% endif %}
+
+<section class="journal-list-section">
+  <div class="journal-list-inner">
+    <div class="journal-articles-grid">
+      {% for entry in entries %}
+      <a href="{% url 'journal_detail' entry.slug %}" class="journal-card reveal">
+        {% if entry.image %}
+        <img src="{{ entry.image.url }}" alt="{{ entry.title }}">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80" alt="{{ entry.title }}">
+        {% endif %}
+        <div class="journal-card-content">
+          <div class="journal-card-meta">
+            <span>{{ entry.published_date|date:"M d, Y" }}</span>
+            <span>{{ entry.read_time|default:"5 min read" }}</span>
+          </div>
+          <h3>{{ entry.title }}</h3>
+          <p>{{ entry.excerpt|default:entry.content|truncatechars:120 }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <p class="empty-state">No journal entries yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include 'portfolio/cta_partial.html' %}
+
+{% endblock %}

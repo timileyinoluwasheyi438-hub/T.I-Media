@@ -1,0 +1,160 @@
+{% extends 'portfolio/base.html' %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-eyebrow">About</div>
+    <h1 class="hero-title">The person behind the timeline.</h1>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div class="about-content reveal">
+        <div class="about-meta">
+          <h2 class="about-name">Ti Media</h2>
+          <span class="about-role">Videographer &amp; Video Editor</span>
+        </div>
+        <div class="about-bio">
+         <p>I specialize in videography and video editing, producing clean, cinematic, and impactful visuals for brands, businesses, content creators and individuals. My focus is on creating content that is both visually appealing and purpose-driven.</p>" }}
+        </div>
+      </div>
+      <div class="about-image reveal reveal-d1">
+        {% if about.hero_image %}
+        <img src="{{ about.hero_image.url }}" alt="Ti Media">
+        {% else %}
+        <div class="about-image-placeholder"></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<!-- STORIES SECTION -->
+<section class="about-stories">
+  <div class="stories-inner">
+
+    <div class="story-item story-1">
+      <div class="story-image">
+        <img src="https://res.cloudinary.com/dgvpwsxy0/image/upload/v1786200257/IMG_5330_ygjfqc.jpg" alt="Behind the scenes">
+      </div>
+      <div class="story-content">
+        <span class="story-label">01 — Process</span>
+        <h3>It starts long before the timeline.</h3>
+        <p>
+          Every project begins with understanding the story, the emotion, and the intention.
+          I don't just cut clips together — I listen first, then shape the rhythm so the final piece feels inevitable.
+        </p>
+      </div>
+    </div>
+
+    <div class="story-item story-2">
+      <div class="story-content">
+        <span class="story-label">02 — Trust</span>
+        <h3>Clients don't just hire an editor. They trust a partner.</h3>
+        <p>
+          Most of the work I do comes from people who already know the feeling of working with me.
+          Clear communication, honest feedback, and delivering on time has turned first-time clients into long-term collaborators.
+        </p>
+      </div>
+      <div class="story-image">
+        <img src="https://res.cloudinary.com/dgvpwsxy0/image/upload/v1786200467/IMG_5600_ukdhc0.png" alt="Reserved seat">
+      </div>
+    </div>
+
+    <div class="story-item story-3">
+      <div class="story-image">
+        <img src="https://res.cloudinary.com/dgvpwsxy0/image/upload/v1786200470/IMG_5602_xhjifc.jpg" alt="Content that works">
+      </div>
+      <div class="story-content">
+        <span class="story-label">03 — Impact</span>
+        <h3>Content that people actually stop for.</h3>
+        <p>
+          Whether it's a music video, brand film, or short documentary, the goal is the same —
+          make something that holds attention and leaves a feeling. Strategy first, then craft.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- TOOLKIT WITH IMAGES -->
+<section class="toolkit-section">
+  <div class="toolkit-inner">
+    <h2 class="reveal">The Toolkit</h2>
+    <div class="tools-grid">
+      {% for tool in tools %}
+      <div class="tool-item reveal">
+        {% if tool.image %}
+        <img src="{{ tool.image.url }}" alt="{{ tool.name }}" class="tool-img">
+        {% else %}
+        <div class="tool-img-placeholder">{{ tool.name|slice:":2"|upper }}</div>
+        {% endif %}
+        <div class="tool-name">{{ tool.name }}</div>
+        {% if tool.description %}
+        <p class="tool-desc">{{ tool.description }}</p>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div class="tool-item reveal">
+        <div class="tool-img-placeholder">DR</div>
+        <div class="tool-name">DaVinci Resolve</div>
+      </div>
+      <div class="tool-item reveal reveal-d1">
+        <div class="tool-img-placeholder">PR</div>
+        <div class="tool-name">Adobe Premiere Pro</div>
+      </div>
+      <div class="tool-item reveal reveal-d2">
+        <div class="tool-img-placeholder">FC</div>
+        <div class="tool-name">Final Cut Pro</div>
+      </div>
+      <div class="tool-item reveal reveal-d3">
+        <div class="tool-img-placeholder">AE</div>
+        <div class="tool-name">After Effects</div>
+      </div>
+      <div class="tool-item reveal">
+        <div class="tool-img-placeholder">FC</div>
+        <div class="tool-name">FilmConvert</div>
+      </div>
+      <div class="tool-item reveal reveal-d1">
+        <div class="tool-img-placeholder">CF</div>
+        <div class="tool-name">Color Finale</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="process-inner">
+    <h2 class="reveal">The Process</h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <h3>Assembly</h3>
+        <p>Raw footage organized, synced, and rough-cut into a timeline that tells the story from start to finish.</p>
+      </div>
+      <div class="process-step reveal reveal-d1">
+        <div class="step-num">02</div>
+        <h3>Rough Cut</h3>
+        <p>Pacing established, scenes shaped, and the emotional arc refined through intentional editing decisions.</p>
+      </div>
+      <div class="process-step reveal reveal-d2">
+        <div class="step-num">03</div>
+        <h3>Fine Cut</h3>
+        <p>Every frame considered. Transitions, timing, and micro-adjustments that make the edit feel invisible.</p>
+      </div>
+      <div class="process-step reveal reveal-d3">
+        <div class="step-num">04</div>
+        <h3>Color & Master</h3>
+        <p>Final grade applied — mood, tone, and visual cohesion locked in before delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'portfolio/cta_partial.html' %}
+
+{% endblock %}

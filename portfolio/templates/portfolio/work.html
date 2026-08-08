@@ -1,0 +1,76 @@
+{% extends 'portfolio/base.html' %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-eyebrow">Selected Work</div>
+    <h1 class="hero-title">Projects that found their rhythm.</h1>
+  </div>
+</section>
+
+<section class="filter-section">
+  <div class="filter-inner">
+    <a href="{% url 'work' %}" class="filter-btn {% if not active_category %}active{% endif %}">All</a>
+    {% for value, label in categories %}
+    <a href="?category={{ value }}" class="filter-btn {% if active_category == value %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="works-section">
+  <div class="works-inner">
+    <div class="works-grid works-grid-full">
+     {% for project in projects %}
+<div class="work-item reveal">
+  <a href="{% url 'work_detail' project.slug %}" class="work-thumb-link">
+    <div class="work-thumb video-thumb">
+      {% if project.thumbnail %}
+        <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+      {% else %}
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="{{ project.title }}">
+      {% endif %}
+
+      <div class="play-overlay">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <div class="work-num">
+    {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+  </div>
+
+  <div class="work-title">{{ project.title }}</div>
+
+  <div class="work-meta">
+    <span>{{ project.get_category_display }}</span>
+    <span>{{ project.year }}</span>
+  </div>
+
+  <p class="work-desc">
+    {{ project.short_desc|default:project.description|truncatechars:140 }}
+  </p>
+
+  <a href="{% url 'work_detail' project.slug %}" class="work-link">
+    Watch Video →
+  </a>
+</div>
+{% empty %}
+<div class="empty-state">
+  <p>No projects yet. Check back soon.</p>
+</div>
+{% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% include 'portfolio/cta_partial.html' %}
+
+{% endblock %}
+

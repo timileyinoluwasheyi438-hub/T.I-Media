@@ -1,0 +1,233 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner index-hero-inner">
+    <div>
+      <div class="hero-eyebrow">{{ site_settings.location }} · Remote</div>
+      <div class="hero-quote">"{{ site_settings.hero_quote|default:"The story isn't written on set. It's finished on the timeline." }}"</div>
+      <h1 class="hero-title">Every cut tells a decision.</h1>
+      <p class="hero-sub">{{ site_settings.hero_subtitle|default:"I'm a film editor and colorist crafting rhythm, pace and tone out of raw footage — for music videos, brand films and documentaries that need to feel like something." }}</p>
+      <div class="hero-btns">
+        <a href="{% url 'work' %}" class="btn-primary">View Projects →</a>
+        <a href="{% url 'pricing' %}" class="btn-ghost">Journal</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img">
+        <img src="{% static 'portfolio/images/hero.jpg' %}" alt="{{ site_settings.site_title }}">
+        <span class="hero-badge">Editor & Colorist</span>
+        <p class="hero-caption">Capturing stillness, movement, and human emotion through cinematic editing and intentional composition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORKS -->
+<section class="works-section">
+  <div class="works-inner index-works-inner">
+    <div class="section-header reveal">
+      <h2>Stories told through rhythm, texture and light.</h2>
+      <p>A selection of recent projects exploring emotion, pace, and human connection.</p>
+    </div>
+    <div class="works-grid">
+      {% for project in featured_projects %}
+      <div class="work-item reveal {% if forloop.counter > 1 %}reveal-d{{ forloop.counter0 }}{% endif %}">
+        <div class="work-thumb">
+          {% if project.video_url %}
+          <video src="{{ project.video_url }}" autoplay muted loop playsinline></video>
+          {% elif project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}">
+          {% else %}
+          <img src="https://kommodo.ai/i/FBUwdbriq20We7X7gNgu" alt="{{ project.title }}">
+          {% endif %}
+        </div>
+        <div class="work-num">0{{ forloop.counter }}</div>
+        <div class="work-title">{{ project.title }}</div>
+        <div class="work-meta">
+          <span>{{ project.get_category_display }}</span>
+          <span>{{ project.year }}</span>
+        </div>
+        <p class="work-desc">{{ project.short_desc|default:project.description|truncatechars:120 }}</p>
+        <a href="{% url 'work_detail' project.slug %}" class="work-link">View Case Study →</a>
+      </div>
+      {% empty %}
+      <!-- Fallback content if no projects -->
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <video src="https://res.cloudinary.com/dgvpwsxy0/video/upload/v1786196253/IMG_5604_hpwaqm.mov" autoplay muted loop playsinline></video>
+        </div>
+        <div class="work-num">01</div>
+        <div class="work-title">Afterglow</div>
+        <div class="work-meta"><span>Music Video</span><span>2026</span></div>
+        <p class="work-desc">A single-take performance piece cut against a rising score — every jump timed to the drop.</p>
+        <a href="{% url 'work' %}" class="work-link">View Case Study →</a>
+      </div>
+      <div class="work-item reveal reveal-d1">
+        <div class="work-thumb">
+          <video src="https://res.cloudinary.com/dgvpwsxy0/video/upload/v1786196197/IMG_5611_zqfjxn.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div class="work-num">02</div>
+        <div class="work-title">Azure Coast</div>
+        <div class="work-meta"><span>Travel Documentary</span><span>2025</span></div>
+        <p class="work-desc">Six weeks of footage distilled into eleven minutes — paced like a slow exhale.</p>
+        <a href="{% url 'work' %}" class="work-link">View Case Study →</a>
+      </div>
+      <div class="work-item reveal reveal-d2">
+        <div class="work-thumb">
+          <video src="https://res.cloudinary.com/dgvpwsxy0/video/upload/v1786196122/IMG_5603_rv3vhu.mov" autoplay muted loop playsinline></video>
+        </div>
+        <div class="work-num">03</div>
+        <div class="work-title">Still Point</div>
+        <div class="work-meta"><span>Short Film</span><span>2025</span></div>
+        <p class="work-desc">A quiet character study cut around breath and stillness rather than dialogue.</p>
+        <a href="{% url 'work' %}" class="work-link">View Case Study →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT STORIES -->
+<section class="stories-section">
+  <div class="stories-inner index-stories-inner">
+    <div class="stories-header reveal">
+      <h2>Words from the people I've cut for.</h2>
+      <p>Directors, brands and producers on working across the timeline together.</p>
+    </div>
+    <div class="stories-grid">
+      {% for testimonial in testimonials %}
+      <div class="story-card reveal {% if forloop.counter > 1 %}reveal-d{{ forloop.counter0 }}{% endif %}">
+        <p class="story-quote">"{{ testimonial.quote }}"</p>
+        <div class="story-author">
+          {% if testimonial.avatar %}
+          <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.name }}">
+          {% else %}
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="{{ testimonial.name }}">
+          {% endif %}
+          <div>
+            <div class="name">{{ testimonial.name }}</div>
+            <div class="role">{{ testimonial.role }}</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <!-- Fallback testimonials -->
+      <div class="story-card reveal">
+        <p class="story-quote">"He turned four hours of raw festival footage into eleven minutes that felt inevitable. Every cut landed exactly where it needed to."</p>
+        <div class="story-author">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Amara Okoye">
+          <div>
+            <div class="name">Amara Okoye</div>
+            <div class="role">Director, Lumen Films</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-card reveal reveal-d1">
+        <p class="story-quote">"The color grade alone changed how the whole brand film felt. Warm, controlled, never overdone. Exactly the tone we couldn't articulate ourselves."</p>
+        <div class="story-author">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt="Daniel Adeyemi">
+          <div>
+            <div class="name">Daniel Adeyemi</div>
+            <div class="role">Founder, Northline Studio</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-card reveal reveal-d2">
+        <p class="story-quote">"Fast, honest about what would and wouldn't work, and the final cut still gets sent around the office as a reference for what a good edit looks like."</p>
+        <div class="story-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Priya Nair">
+          <div>
+            <div class="name">Priya Nair</div>
+            <div class="role">Producer, Reelwork Media</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL PREVIEW -->
+<section class="journal-preview">
+  <div class="journal-inner index-journal-inner">
+    <div class="journal-grid">
+      {% if featured_journal %}
+      <div class="journal-feature reveal">
+        {% if featured_journal.image %}
+        <img src="{{ featured_journal.image.url }}" alt="{{ featured_journal.title }}">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?auto=format&fit=crop&w=900&q=80" alt="{{ featured_journal.title }}">
+        {% endif %}
+        <div class="journal-feature-content">
+          <div class="journal-feature-tag">{{ featured_journal.tag|default:"Behind the Cut" }}</div>
+          <div class="journal-feature-title">{{ featured_journal.title }}</div>
+        </div>
+      </div>
+      {% else %}
+      <div class="journal-feature reveal">
+        <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?auto=format&fit=crop&w=900&q=80" alt="Color grading">
+        <div class="journal-feature-content">
+          <div class="journal-feature-tag">Behind the Cut</div>
+          <div class="journal-feature-title">Grading for mood, not accuracy</div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="journal-list reveal reveal-d1">
+        {% for entry in recent_journal %}
+        <a href="{% url 'journal_detail' entry.slug %}" class="journal-item">
+          {% if entry.image %}
+          <img src="{{ entry.image.url }}" alt="{{ entry.title }}">
+          {% else %}
+          <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=200&q=80" alt="">
+          {% endif %}
+          <div>
+            <div class="journal-item-meta">{{ entry.published_date|date:"M d, Y" }}</div>
+            <div class="journal-item-title">{{ entry.title }}</div>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        {% empty %}
+        <!-- Fallback journal items -->
+        <div class="journal-item">
+          <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=200&q=80" alt="">
+          <div>
+            <div class="journal-item-meta">Mar 12, 2026</div>
+            <div class="journal-item-title">Cutting to silence, not sound</div>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="journal-item">
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=200&q=80" alt="">
+          <div>
+            <div class="journal-item-meta">Feb 24, 2026</div>
+            <div class="journal-item-title">The three-pass assembly method</div>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="journal-item">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=200&q=80" alt="">
+          <div>
+            <div class="journal-item-meta">Jan 30, 2026</div>
+            <div class="journal-item-title">On-set notes that save you in post</div>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="reveal">Got a project on the timeline?</h2>
+  <p class="reveal reveal-d1">{{ site_settings.cta_text|default:"Send over your footage, your deadline, and the feeling you're going for. I'll tell you honestly if I'm the right cut for it." }}</p>
+  <a href="{% url 'contact' %}" class="cta-btn reveal reveal-d2">Start a Project →</a>
+</section>
+
+{% endblock %}
