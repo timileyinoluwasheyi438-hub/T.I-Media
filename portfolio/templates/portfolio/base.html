@@ -11,6 +11,7 @@
 {% block extra_css %}{% endblock %}
 </head>
 <body>
+  
 
 <!-- Mobile Nav -->
 <div class="mobile-nav" id="mobileNav">
@@ -43,7 +44,11 @@
 
 {% block content %}{% endblock %}
 
+
 <!-- FOOTER -->
+<a href="https://wa.me/2349037033010" target="_blank" rel="noopener" class="whatsapp-float">
+  <img src="{% static 'portfolio/images/wat.png' %}" alt="Chat on WhatsApp">
+</a>
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
@@ -66,6 +71,7 @@
       <a href="{% url 'work' %}?category=commercial">Commercial</a>
       <a href="{% url 'work' %}?category=short_film">Short Films</a>
     </div>
+
     <div class="footer-social-col">
       <h4>Connect</h4>
       <div class="footer-socials">
