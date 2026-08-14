@@ -1,15 +1,21 @@
 import os
+import dj_database_url
+import environ
 from dotenv import load_dotenv
 import cloudinary
 import cloudinary.uploader
 import cloudinary.api
+import environ
+
 
 load_dotenv()
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+env = environ.Env()
+environ.Env.read_env(BASE_DIR / '.env')
 
-SECRET_KEY = 'django-insecure-change-this-in-production-7k9m2n4p5q8r3s6t1u0v'
+SECRET_KEY = env('SECRET_KEY')
 
 DEBUG = True
 
@@ -57,10 +63,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'ti_media.wsgi.application'
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': env.db('DATABASE_URL')
 }
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -132,12 +135,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'Samengine.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
