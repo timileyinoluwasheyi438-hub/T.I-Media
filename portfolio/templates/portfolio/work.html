@@ -25,11 +25,11 @@
 <div class="work-item reveal">
   <a href="{% url 'work_detail' project.slug %}" class="work-thumb-link">
     <div class="work-thumb video-thumb">
-      {% if project.thumbnail %}
-        <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
-      {% else %}
-        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="{{ project.title }}">
-      {% endif %}
+   {% if project.get_thumbnail %}
+  <img src="{{ project.get_thumbnail }}" alt="{{ project.title }}">
+{% else %}
+  <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="{{ project.title }}">
+{% endif %}
 
       <div class="play-overlay">
         <div class="play-btn">
