@@ -2,7 +2,6 @@ from django.db import models
 from django.utils.text import slugify
 from cloudinary.models import CloudinaryField
 
-
 class Project(models.Model):
     """Video projects for Work page."""
     CATEGORY_CHOICES = [
@@ -19,9 +18,15 @@ class Project(models.Model):
     year = models.PositiveIntegerField()
     description = models.TextField()
     short_desc = models.CharField(max_length=300, blank=True)
-    # VIDEO instead of image
+
+    # Direct upload (Cloudinary widget) — keep for when upload works fine
     video = CloudinaryField('video', folder='portfolio/videos/', blank=True, null=True, resource_type='video')
     thumbnail = CloudinaryField('image', folder='portfolio/thumbnails/', blank=True, null=True)
+
+    # Paste-a-link option — use this instead when uploading direct is unreliable
+    video_url = models.URLField(blank=True, null=True, help_text="Paste Cloudinary/YouTube video link here instead of uploading")
+    thumbnail_url = models.URLField(blank=True, null=True, help_text="Paste Cloudinary image link here instead of uploading")
+
     client = models.CharField(max_length=200, blank=True)
     duration = models.CharField(max_length=50, blank=True, help_text="e.g. 3:45")
     is_featured = models.BooleanField(default=False, help_text="Show on homepage")
@@ -38,6 +43,17 @@ class Project(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.year})"
+
+    @property
+    def get_video(self):
+        """Returns video_url if set, otherwise the uploaded video."""
+        return self.video_url or (self.video.url if self.video else None)
+
+    @property
+    def get_thumbnail(self):
+        """Returns thumbnail_url if set, otherwise the uploaded thumbnail."""
+        return self.thumbnail_url or (self.thumbnail.url if self.thumbnail else None)
+
 
 
 class Testimonial(models.Model):

@@ -17,32 +17,35 @@
   </div>
 </section>
 
-{% if project.thumbnail %}
+{% if project.get_thumbnail %}
 <section class="project-image-section">
-  <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" class="project-hero-img">
+  <img src="{{ project.get_thumbnail }}" alt="{{ project.title }}" class="project-hero-image">
 </section>
 {% endif %}
 
 <section class="project-content">
   <div class="project-content-inner">
-    
+
     <div class="project-description reveal">
       {{ project.description|linebreaks }}
     </div>
 
-   {% if project.video %}
-<div class="project-video reveal">
-  <video 
-    controls 
-    playsinline
-    poster="{% if project.thumbnail %}{{ project.thumbnail.url }}{% endif %}"
-    style="width: 100%; max-height: 600px; border-radius: 12px;"
-  >
-    <source src="{{ project.video.url }}" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-</div>
-{% endif %}
+    {% if project.get_video %}
+    <div class="project-video reveal">
+      <video
+        controls
+        playsinline
+        poster="{{ project.get_thumbnail }}"
+        style="width: 100%; max-height: 600px; border-radius: 12px;"
+      >
+        <source src="{{ project.get_video }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
 
   </div>
 </section>
@@ -56,11 +59,14 @@
       <div class="work-item reveal">
         <a href="{% url 'work_detail' p.slug %}">
           <div class="work-thumb">
-            {% if p.thumbnail %}
-              <img src="{{ p.thumbnail.url }}" alt="{{ p.title }}">
-            {% else %}
-              <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80" alt="{{ p.title }}">
-            {% endif %}
+
+
+            {% if p.get_thumbnail %}
+<img src="{{ p.get_thumbnail }}" alt="{{ p.title }}">
+{% else %}
+<img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="{{ p.title }}">
+{% endif %}
+
           </div>
         </a>
         <div class="work-title">{{ p.title }}</div>
